@@ -1,2 +1,3 @@
 # JavaScript-Tabs
-JavaScript tabs
+
+Simple tabs in JavaScript
