@@ -1,0 +1,146 @@
+
+<html>
+
+<style>
+
+  /* tabs */
+  
+  #tabs {
+    display: flex;
+  }
+  
+  .tab {
+    border: 1px solid #6d6a6a;
+    border-left: 0px solid #fff;
+    padding: 30px;
+    flex: 1;
+    display: flex;
+    cursor: pointer;
+  }
+  
+  .tab div {
+    flex: 1;
+    cursor: pointer;
+  }
+
+  .tabfocus {
+    background: #a3acaa;
+  }
+
+  #add-tab {
+    cursor: pointer;
+    background: #a3acaa;
+    display: flex;
+    
+  }
+  
+  .tabs-content {
+    display: flex;
+  }
+  
+  .tabContent {
+    background: #a3acaa;
+    padding: 30px;
+    border: 1px solid #000;
+    flex:1;
+  }
+  
+</style>
+
+<body>
+<div id="tab-list">
+  <div id="tabs"></div>
+  <button id="add-tab">Add new tab<button>
+</div>
+<div id="tab-content-list">
+  <div id="tabs-content"></div>
+</div>
+
+<script>
+  let tabCount = 0;
+  var tabFocus = 0;
+  var tabContentCount = 0;
+  
+  let tabs = document.getElementById('tabs');
+  let tabContent = document.getElementById('tabs-content');
+  let addtab = document.getElementById('add-tab');
+
+  function addTab() {
+      tabCount++;
+      tabContentCount++;
+	    let newTab = document.createElement('div');
+	    let newTabName = document.createElement('div');
+	    let newTabClose = document.createElement('div');
+	    newTab.className = 'tab';
+	    newTab.id = 'tab' + tabCount;
+	    
+	    newTab.addEventListener('click', (e) => {
+          focusTab(e.target.id);
+	    });	 
+	    
+	    newTab.addEventListener('click', (e) => {
+	        const target = e.target.closest(`.newTabName`);
+	        try {
+            if (target.parentElement.id) {
+              focusTab(target.parentElement.id);
+            }
+          } catch(e) {}
+	     }
+	    );   
+	    
+	    newTabName.textContent = 'New Tab';
+	    newTabName.className = 'newTabName';
+	    newTabClose.innerHTML = `<button onclick="return closeTab('tab${tabCount}','${tabCount}')">X</button>`;
+	    newTabClose.style.textAlign = 'right';
+	    newTab.appendChild(newTabName);
+	    newTab.appendChild(newTabClose);
+	    tabs.appendChild(newTab);
+	    
+	    let newTabContent = document.createElement('div');
+	    newTabContent.id = 'newTabContent' + tabContentCount;
+	    newTabContent.className = 'tabContent';
+	    tabContent.appendChild(newTabContent);
+    
+  }
+  
+  addtab.addEventListener('click', () => {
+    addTab();
+  });
+  
+  function closeTab(tabId,id) {
+    let tab = document.getElementById(tabId);
+    let tabContent = document.getElementById('newTabContent' + id);
+    if(tab) {
+      tab.remove();
+    }
+    if(tabContent) { 
+      tabContent.remove();
+    }
+  }
+  
+  function focusTab(id) {
+    let tab = document.getElementById(id);
+    for(let i=0;i<=tabCount;i++) {
+        let tab = document.getElementById('tab' + i);
+        try {
+          tab.classList.remove('tabfocus');
+        } catch(e) {}
+    }
+    tab.classList.add('tabfocus');
+    tabFocus = id;
+  }
+  
+  function closeAllOtherTabs(tabCount) {
+    for(let i=0;i<=tabCount;i++) {
+      if(i != tabCount) {
+        let tab = document.getElementById('tab' + i);
+        try {
+          tab.remove();
+        } catch(e) {}
+       }
+    }
+  }
+  
+</script>
+</body>
+</html>
